@@ -1,4 +1,4 @@
-export interface Scene {
+export interface Phenomenon {
   id: string
   number: string
   title: string
@@ -6,58 +6,65 @@ export interface Scene {
   excerpt: string
   duration: string
   palette: string
-  hue: string  // CSS color for the scene's accent tint
+  hue: string
 }
 
-export const scenes: Scene[] = [
+/**
+ * Five phenomena observed in the Helios studio.
+ * Each is a brief, contemplative study of a single optical event.
+ *
+ * Kept exported as `scenes` so existing imports in Scenes.tsx continue
+ * to work without churn — the type alias above is the canonical name.
+ */
+export const scenes: Phenomenon[] = [
   {
-    id: 'breakwater',
+    id: 'refraction',
     number: '01',
-    title: 'Breakwater',
-    setting: 'A fishing town. Pre-dawn. Forty seconds of held breath.',
-    excerpt: 'A boat does not move. The water does not move. The only motion is the slow change of colour above the line of the horizon.',
+    title: 'Refraction',
+    setting: 'A pencil, in a glass of water. The afternoon. A Tuesday.',
+    excerpt: 'The pencil bends, and does not bend, depending on where you are standing. We have spent an hour on this question.',
     duration: '00:42',
-    palette: 'Ink, ash, cold blue',
-    hue: '#7BAFD4',
+    palette: 'Bone, water, slate',
+    hue: '#5B96C8',
   },
   {
-    id: 'corridor',
+    id: 'dispersion',
     number: '02',
-    title: 'A long corridor',
-    setting: 'A hotel of indeterminate decade. Late evening. A single bulb at each end.',
-    excerpt: 'The carpet absorbs the sound. The walls absorb the sound. The room key, when it is turned, is the loudest thing that has happened in an hour.',
+    title: 'Dispersion',
+    setting: 'A wedge of glass, the morning sun, and a sheet of paper. Brussels, March.',
+    excerpt: 'White is not a colour. White is the loudest argument the colours have ever had. The wedge of glass is what makes them stop arguing for a moment, and stand in a row.',
     duration: '01:18',
-    palette: 'Mahogany, ember, smoke',
-    hue: '#E89F71',
+    palette: 'Spectrum — full',
+    hue: '#E0954B',
   },
   {
-    id: 'glass',
+    id: 'iridescence',
     number: '03',
-    title: 'Glass against glass',
-    setting: 'A bar. A reflection that disagrees with what is in front of it.',
-    excerpt: 'Two figures who may or may not be the same person. A glass that is full. A glass that has just been emptied. The bartender does not look up.',
+    title: 'Iridescence',
+    setting: 'A single feather, pulled from an oil-spilled puddle. The 14th of April.',
+    excerpt: 'The colour is not in the feather. The colour is in the way the light is asked, by the feather, to take a slightly longer or shorter route home.',
     duration: '02:04',
-    palette: 'Violet, gold, midnight',
-    hue: '#9D8DF1',
+    palette: 'Petrol, copper, mauve',
+    hue: '#9C7BC8',
   },
   {
-    id: 'station',
+    id: 'penumbra',
     number: '04',
-    title: 'Station with no name',
-    setting: 'A platform. The departures board has been blank for twenty minutes.',
-    excerpt: 'No-one is leaving. No-one has the energy to be impatient. The light from the vending machine is the only thing that has any opinion on the situation.',
+    title: 'Penumbra',
+    setting: 'The soft fringe of a shadow, where the sun is partly seen and partly not.',
+    excerpt: 'The umbra is the certain part of the dark. The penumbra is the part that is still arguing with itself. Most of life happens in the penumbra.',
     duration: '00:55',
-    palette: 'Mercury, neon green, dust',
-    hue: '#A8E6CF',
+    palette: 'Cream, ash, warm grey',
+    hue: '#A09587',
   },
   {
-    id: 'thaw',
+    id: 'eclipse',
     number: '05',
-    title: 'Thaw',
-    setting: 'A garden in the second week of February. Shot through a window.',
-    excerpt: 'The first morning the cold has slightly retreated. The grass has not yet noticed. The sound of birds, returning, is technically too quiet to hear.',
+    title: 'Eclipse',
+    setting: 'Light, briefly interrupted. The street goes quiet without being asked.',
+    excerpt: 'For four minutes the birds were unsure what to do with themselves. The cold came in early. We did not photograph it. We took a note.',
     duration: '01:32',
-    palette: 'Bone, pale rose, breath',
-    hue: '#F5C5C5',
+    palette: 'Indigo, gold-corona, hush',
+    hue: '#BE9B60',
   },
 ]

@@ -1,34 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Nocturne palette: deep navy + electric ultraviolet + ember ── */
-  --color-night:        #030410;
-  --color-bg:           #06070F;
-  --color-bg-soft:      #0D0F1C;
-  --color-surface:      #131628;
-  --color-surface-2:    #1B1F35;
-  --color-ink:          #EAE9F0;
-  --color-ink-dim:      #9590A8;
-  --color-ink-mute:     #585368;
-  --color-violet:       #9D8DF1;
-  --color-violet-soft:  #C5BCF5;
-  --color-violet-deep:  #6B5DCC;
-  --color-ember:        #E89F71;
+  /* ── Helios palette: ivory / cream / deep sepia / gold + prism spectrum ── */
+  --color-day:           #FAF6EC;
+  --color-bg:            #F5F1E8;
+  --color-bg-soft:       #ECE5D2;
+  --color-surface:       #E5DCC4;
+  --color-surface-2:     #DCD0B2;
+  --color-ink:           #1F1812;
+  --color-ink-dim:       #6B5D4F;
+  --color-ink-mute:      #A09587;
+  --color-gold:          #BE9B60;
+  --color-gold-soft:     #D4B97D;
+  --color-gold-deep:     #8B6F3E;
 
-  --color-glass:        rgba(234, 233, 240, 0.04);
-  --color-glass-line:   rgba(234, 233, 240, 0.08);
+  /* Spectrum — used sparingly for accents */
+  --color-prism-red:     #DB5C5C;
+  --color-prism-amber:   #E0954B;
+  --color-prism-yellow:  #D9C26E;
+  --color-prism-jade:    #6FAE8E;
+  --color-prism-azure:   #5B96C8;
+  --color-prism-violet:  #9C7BC8;
 
-  --font-display: 'Instrument Serif', 'Times New Roman', serif;
-  --font-sans:    'Inter', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', monospace;
+  --color-glass:         rgba(31, 24, 18, 0.04);
+  --color-glass-line:    rgba(31, 24, 18, 0.10);
+
+  --font-display:        'Cormorant Garamond', 'EB Garamond', serif;
+  --font-sans:           'Inter', system-ui, sans-serif;
+  --font-mono:           'JetBrains Mono', monospace;
 }
 
 * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
 *, *::before, *::after { margin: 0; padding: 0; }
 
 html, body {
-  background: #06070F;
-  color: #EAE9F0;
+  background: #F5F1E8;
+  color: #1F1812;
   font-family: 'Inter', system-ui, sans-serif;
   font-weight: 300;
   cursor: none;
@@ -41,60 +48,69 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button { background: none; border: none; color: inherit; font: inherit; cursor: none; }
 
-.font-display { font-family: 'Instrument Serif', 'Times New Roman', serif; }
+.font-display { font-family: 'Cormorant Garamond', 'EB Garamond', serif; }
 .font-mono    { font-family: 'JetBrains Mono', monospace; }
 
 /* ── Branded scrollbar ── */
 ::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: #06070F; }
-::-webkit-scrollbar-thumb { background: rgba(157, 141, 241, 0.18); }
-::-webkit-scrollbar-thumb:hover { background: rgba(157, 141, 241, 0.45); }
+::-webkit-scrollbar-track { background: #F5F1E8; }
+::-webkit-scrollbar-thumb { background: rgba(190, 155, 96, 0.30); }
+::-webkit-scrollbar-thumb:hover { background: rgba(190, 155, 96, 0.65); }
 
-::selection { background-color: rgba(157, 141, 241, 0.30); color: #EAE9F0; }
+::selection { background-color: rgba(190, 155, 96, 0.32); color: #1F1812; }
 
-/* ── Film grain ── */
+/* ── Paper grain — warm not blue ── */
 .grain::after {
   content: '';
   position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");
   pointer-events: none;
   z-index: 60;
-  opacity: 0.6;
-  mix-blend-mode: overlay;
+  opacity: 0.55;
+  mix-blend-mode: multiply;
 }
 
-/* ── Cinema vignette ── */
+/* ── Soft museum vignette ── */
 .vignette::before {
   content: '';
   position: fixed; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 35%, rgba(3, 4, 16, 0.55) 100%);
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(139, 111, 62, 0.18) 100%);
   pointer-events: none;
   z-index: 40;
 }
 
 .glass {
-  background: rgba(157, 141, 241, 0.025);
+  background: rgba(31, 24, 18, 0.025);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(234, 233, 240, 0.07);
+  border: 1px solid rgba(31, 24, 18, 0.08);
 }
 
-.hairline { background: linear-gradient(90deg, transparent, rgba(234, 233, 240, 0.18), transparent); height: 1px; }
+.hairline { background: linear-gradient(90deg, transparent, rgba(31, 24, 18, 0.20), transparent); height: 1px; }
 
-.text-violet-gradient {
-  background: linear-gradient(120deg, #C5BCF5 0%, #9D8DF1 50%, #6B5DCC 100%);
+/* ── Gold gradient for emphasis text ── */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #D4B97D 0%, #BE9B60 50%, #8B6F3E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.text-iridescent {
-  background: linear-gradient(120deg, #C5BCF5 0%, #9D8DF1 30%, #E89F71 70%, #C5BCF5 100%);
+/* ── Prismatic shimmer — the rainbow text effect ── */
+.text-prismatic {
+  background: linear-gradient(120deg,
+    #DB5C5C 0%,
+    #E0954B 18%,
+    #D9C26E 35%,
+    #6FAE8E 55%,
+    #5B96C8 75%,
+    #9C7BC8 100%
+  );
   background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmer 8s ease-in-out infinite;
+  animation: shimmer 9s ease-in-out infinite;
 }
 @keyframes shimmer {
   0%, 100% { background-position: 0% 50%; }
@@ -115,7 +131,7 @@ button { background: none; border: none; color: inherit; font: inherit; cursor: 
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }
-.marquee { animation: marquee 40s linear infinite; }
+.marquee { animation: marquee 42s linear infinite; }
 
 /* ── Slow drift ── */
 @keyframes drift {
@@ -124,21 +140,37 @@ button { background: none; border: none; color: inherit; font: inherit; cursor: 
 }
 .drift-slow { animation: drift 9s ease-in-out infinite; }
 
-/* ── Torch reveal ── */
-.torch-stage {
+/* ── Shadow reveal — inverted torch (light page → cursor casts shadow exposing dark velvet) ── */
+.shadow-stage {
   position: relative;
+  background: #F5F1E8;
 }
-.torch-stage::after {
+.shadow-stage::after {
   content: '';
   position: absolute; inset: 0;
-  background: #06070F;
+  background: #F5F1E8;
   pointer-events: none;
   z-index: 5;
-  -webkit-mask: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
-  mask: radial-gradient(circle 180px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
+  -webkit-mask: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
+  mask: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
   transition: -webkit-mask 0.18s ease-out, mask 0.18s ease-out;
 }
-.torch-stage[data-active="false"]::after {
+.shadow-stage[data-active="false"]::after {
   -webkit-mask: linear-gradient(black, black);
           mask: linear-gradient(black, black);
+}
+
+/* ── Chromatic divider (single thin rainbow line) ── */
+.chromatic-line {
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(219, 92, 92, 0.5) 18%,
+    rgba(224, 149, 75, 0.5) 32%,
+    rgba(217, 194, 110, 0.5) 46%,
+    rgba(111, 174, 142, 0.5) 60%,
+    rgba(91, 150, 200, 0.5) 74%,
+    rgba(156, 123, 200, 0.5) 88%,
+    transparent 100%
+  );
 }

@@ -43,17 +43,17 @@ export default function Cursor() {
           pointer-events: none; z-index: 9999;
           will-change: transform;
         }
-        .cursor-dot { width: 6px; height: 6px; background: #9D8DF1; border-radius: 50%; box-shadow: 0 0 10px rgba(157,141,241,0.6); }
+        .cursor-dot { width: 6px; height: 6px; background: #1F1812; border-radius: 50%; box-shadow: 0 0 8px rgba(190,155,96,0.55); }
         .cursor-ring {
           width: 36px; height: 36px;
-          border: 1px solid rgba(157, 141, 241, 0.55);
+          border: 1px solid rgba(31, 24, 18, 0.45);
           border-radius: 50%;
           transition: width 0.28s cubic-bezier(.16,1,.3,1), height 0.28s cubic-bezier(.16,1,.3,1), border-color 0.28s, background 0.28s;
         }
         .cursor-grow {
           width: 64px !important; height: 64px !important;
-          border-color: rgba(197,188,245,0.9) !important;
-          background: rgba(157,141,241,0.08);
+          border-color: rgba(190,155,96,0.85) !important;
+          background: rgba(190,155,96,0.08);
           margin-left: -14px; margin-top: -14px;
         }
         @media (max-width: 1024px) {
