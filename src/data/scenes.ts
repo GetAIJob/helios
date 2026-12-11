@@ -31,7 +31,7 @@ export const scenes: Phenomenon[] = [
     id: 'dispersion',
     number: '02',
     title: 'Dispersion',
-    setting: 'A wedge of glass, the morning sun, and a sheet of paper. Brussels, March.',
+    setting: 'A wedge of glass, the morning sun, and a sheet of paper. March.',
     excerpt: 'White is not a colour. White is the loudest argument the colours have ever had. The wedge of glass is what makes them stop arguing for a moment, and stand in a row.',
     duration: '01:18',
     palette: 'Spectrum — full',

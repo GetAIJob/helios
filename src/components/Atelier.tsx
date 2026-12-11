@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useRef, useState } from 'react'
 
-const hidden = `We are two — an optician and a writer — working from a north-facing room above a closed bookshop in Brussels. Most of our work is unmade. The work below is the small part of it that has happened to be photographed.`
+const hidden = `We are two — an optician and a writer — working from a north-facing room above a closed bookshop. Most of our work is unmade. The work below is the small part of it that has happened to be photographed.`
 
 export default function Atelier() {
   const stageRef = useRef<HTMLDivElement>(null)
@@ -59,7 +59,7 @@ export default function Atelier() {
               </div>
               <div>
                 <div className="font-mono text-[10px] tracking-[0.4em] uppercase mb-2" style={{ color: 'rgba(31,24,18,0.45)' }}>Located</div>
-                <div className="font-display text-xl" style={{ color: '#1F1812' }}>BE — Brussels</div>
+                <div className="font-display text-xl" style={{ color: '#1F1812' }}>North-facing room</div>
               </div>
               <div>
                 <div className="font-mono text-[10px] tracking-[0.4em] uppercase mb-2" style={{ color: 'rgba(31,24,18,0.45)' }}>Available</div>
