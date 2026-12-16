@@ -1,7 +1,16 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import type { MousePosition } from '@/hooks/useMousePosition'
+import { pointer } from '@/lib/pointer'
+
+/** Own clock: survives frameloop switches without jumping; a fixed instant for the still frame. */
+const clock = { t: 0 }
+export function SceneClock({ still }: { still: boolean }) {
+  useFrame((_, dt) => {
+    clock.t = still ? 4.2 : clock.t + Math.min(dt, 0.05)
+  }, -1)
+  return null
+}
 
 /**
  * The HELIOS centerpiece.
@@ -20,20 +29,19 @@ import type { MousePosition } from '@/hooks/useMousePosition'
 
 /* ─────────────────────────── PRISM ─────────────────────────── */
 
-export function Prism({ mouse }: { mouse: MousePosition }) {
+export function Prism({ still }: { still: boolean }) {
   const groupRef = useRef<THREE.Group>(null)
   const glassRef = useRef<THREE.Mesh>(null)
   const wireRef  = useRef<THREE.Mesh>(null)
   const wire2Ref = useRef<THREE.Mesh>(null)
 
-  useFrame((state) => {
+  useFrame(() => {
     if (!groupRef.current) return
-    const t = state.clock.getElapsedTime()
-    // gentle parallax — slower than NOCTURNE, more meditative
-    groupRef.current.rotation.y +=
-      (mouse.normalizedX * 0.35 + t * 0.05 - groupRef.current.rotation.y) * 0.04
-    groupRef.current.rotation.x +=
-      (-mouse.normalizedY * 0.22 + Math.sin(t * 0.22) * 0.05 - groupRef.current.rotation.x) * 0.04
+    const t = clock.t
+    // gentle parallax — slower than NOCTURNE, more meditative; the still frame is set directly
+    const k = still ? 1 : 0.04
+    groupRef.current.rotation.y += ((still ? 0 : pointer.nx * 0.35) + t * 0.05 - groupRef.current.rotation.y) * k
+    groupRef.current.rotation.x += ((still ? 0 : -pointer.ny * 0.22) + Math.sin(t * 0.22) * 0.05 - groupRef.current.rotation.x) * k
 
     if (glassRef.current) {
       const mat = glassRef.current.material as THREE.MeshPhysicalMaterial
@@ -80,6 +88,9 @@ export function Prism({ mouse }: { mouse: MousePosition }) {
           clearcoatRoughness={0.04}
           envMapIntensity={1.3}
           dispersion={1.5}
+          flatShading
+          emissive="#8B6F3E"
+          emissiveIntensity={0.22}
           specularIntensity={1.4}
           transparent
           opacity={0.92}
@@ -100,8 +111,8 @@ export function Prism({ mouse }: { mouse: MousePosition }) {
 export function IncidentBeam() {
   const innerRef = useRef<THREE.Mesh>(null)
   const haloRef  = useRef<THREE.Mesh>(null)
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime()
+  useFrame(() => {
+    const t = clock.t
     if (innerRef.current) {
       const m = innerRef.current.material as THREE.MeshBasicMaterial
       m.opacity = 0.85 + Math.sin(t * 1.6) * 0.05
@@ -140,9 +151,9 @@ const SPECTRUM = [
 
 export function SpectrumFan() {
   const groupRef = useRef<THREE.Group>(null)
-  useFrame((state) => {
+  useFrame(() => {
     if (!groupRef.current) return
-    const t = state.clock.getElapsedTime()
+    const t = clock.t
     // each beam is a group of two cylinders; we breathe both layers together
     groupRef.current.children.forEach((child, i) => {
       child.children.forEach((mesh, layerIdx) => {
@@ -198,9 +209,9 @@ export function DustField({ count = 240 }: { count?: number }) {
     return p
   }, [count])
 
-  useFrame((state) => {
+  useFrame(() => {
     if (!pointsRef.current) return
-    const t = state.clock.getElapsedTime()
+    const t = clock.t
     pointsRef.current.rotation.y = t * 0.012
     pointsRef.current.rotation.x = Math.sin(t * 0.05) * 0.06
   })
@@ -227,9 +238,9 @@ export function DustField({ count = 240 }: { count?: number }) {
 
 export function GoldHalo() {
   const ref = useRef<THREE.Mesh>(null)
-  useFrame((state) => {
+  useFrame(() => {
     if (!ref.current) return
-    const t = state.clock.getElapsedTime()
+    const t = clock.t
     ref.current.scale.setScalar(2.6 + Math.sin(t * 0.45) * 0.18)
     const mat = ref.current.material as THREE.MeshBasicMaterial
     mat.opacity = 0.10 + Math.sin(t * 0.3) * 0.03
@@ -245,20 +256,6 @@ export function GoldHalo() {
         blending={THREE.NormalBlending}
         depthWrite={false}
       />
-    </mesh>
-  )
-}
-
-/* ─── STAGE BACKDROP ──────────────────────────────────────────
- * A soft warm taupe disc sitting behind the prism — gives the
- * glass + spectrum the contrast they need on a bright page.
- * Rendered as a large radial sphere from the inside.
- */
-export function StageBackdrop() {
-  return (
-    <mesh position={[0, 0, -3.5]}>
-      <planeGeometry args={[18, 14]} />
-      <meshBasicMaterial color="#E8DDC4" transparent opacity={1} depthWrite={false} />
     </mesh>
   )
 }

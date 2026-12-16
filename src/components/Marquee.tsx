@@ -7,18 +7,17 @@ const phrases = [
   '— refraction · dispersion · iridescence',
 ]
 
+/** Decorative repetition of phrases used elsewhere on the page: hidden from assistive technology. */
 export default function Marquee() {
-  const line = phrases.join('  · ')
-  const doubled = `${line}  · ${line}  · `
+  const line = `${phrases.join('  · ')}  · `
 
   return (
-    <section className="relative py-16 overflow-hidden" style={{ borderTop: '1px solid rgba(31,24,18,0.12)', borderBottom: '1px solid rgba(31,24,18,0.12)' }}>
-      <div className="marquee whitespace-nowrap font-display italic text-7xl md:text-9xl leading-none" style={{ color: 'rgba(31,24,18,0.85)', fontWeight: 400, willChange: 'transform' }}>
-        {doubled}
+    <div aria-hidden="true" data-anim className="relative py-16 overflow-hidden border-y border-ink/10">
+      <div className="marquee whitespace-pre font-display italic font-normal text-7xl md:text-9xl leading-none text-ink" data-text={line}>
+        {line}
       </div>
-      {/* gradient fade edges */}
-      <div className="absolute left-0 top-0 bottom-0 w-32 pointer-events-none" style={{ background: 'linear-gradient(to right, #F5F1E8, transparent)' }} />
-      <div className="absolute right-0 top-0 bottom-0 w-32 pointer-events-none" style={{ background: 'linear-gradient(to left, #F5F1E8, transparent)' }} />
-    </section>
+      <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 pointer-events-none bg-linear-to-r from-bg to-transparent" />
+      <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 pointer-events-none bg-linear-to-l from-bg to-transparent" />
+    </div>
   )
 }

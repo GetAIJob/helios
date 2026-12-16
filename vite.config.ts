@@ -8,22 +8,7 @@ export default defineConfig({
   resolve: {
     alias: { '@': path.resolve(__dirname, './src') },
   },
-  build: {
-    target: 'es2020',
-    rollupOptions: {
-      output: {
-        // Postprocessing MUST stay inside three-vendor — splitting causes a
-        // circular chunk + TDZ runtime error ("Cannot access X before init").
-        manualChunks: (id: string) => {
-          if (
-            id.includes('three') ||
-            id.includes('@react-three') ||
-            id.includes('postprocessing')
-          ) return 'three-vendor'
-          if (id.includes('framer-motion') || id.includes('gsap') || id.includes('@gsap')) return 'motion-vendor'
-          if (id.includes('lenis')) return 'lenis-vendor'
-        },
-      },
-    },
-  },
+  // The SSR bundle (prerender only) inlines gsap: its ESM subpaths do not load in plain Node.
+  ssr: { noExternal: ['gsap'] },
+  build: { target: 'es2020' },
 })

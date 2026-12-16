@@ -1,121 +1,104 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Helios palette: ivory / cream / deep sepia / gold + prism spectrum ── */
-  --color-day:           #FAF6EC;
-  --color-bg:            #F5F1E8;
-  --color-bg-soft:       #ECE5D2;
-  --color-surface:       #E5DCC4;
-  --color-surface-2:     #DCD0B2;
-  --color-ink:           #1F1812;
-  --color-ink-dim:       #6B5D4F;
-  --color-ink-mute:      #A09587;
-  --color-gold:          #BE9B60;
-  --color-gold-soft:     #D4B97D;
-  --color-gold-deep:     #8B6F3E;
+  /* — surfaces — */
+  --color-day:        #FAF6EC;
+  --color-bg:         #F5F1E8;
+  --color-bg-soft:    #ECE5D2;
+  --color-surface:    #E5DCC4;
+  --color-surface-2:  #DCD0B2;
+  --color-stage:      #E8DDC4;   /* canvas stage / shader paper */
+  --color-fiber:      #6B5D4F;   /* paper fibre (shader) */
 
-  /* Spectrum — used sparingly for accents */
-  --color-prism-red:     #DB5C5C;
-  --color-prism-amber:   #E0954B;
-  --color-prism-yellow:  #D9C26E;
-  --color-prism-jade:    #6FAE8E;
-  --color-prism-azure:   #5B96C8;
-  --color-prism-violet:  #9C7BC8;
+  /* — ink: text tiers — */
+  --color-ink:        #1F1812;   /* 15.6:1 on bg */
+  --color-ink-body:   #4E4841;   /*  8.0:1 */
+  --color-ink-meta:   #5E584D;   /*  6.25:1 — mono labels, captions, footer */
 
-  --color-glass:         rgba(31, 24, 18, 0.04);
-  --color-glass-line:    rgba(31, 24, 18, 0.10);
+  /* — gold: fills/wireframes vs text — */
+  --color-gold:       #BE9B60;   /* fills, halos, wire (2.3:1: NOT text) */
+  --color-gold-soft:  #D4B97D;
+  --color-gold-deep:  #8B6F3E;
+  --color-gold-text:  #6C5736;   /*  6.1:1 — gold text */
 
-  --font-display:        'Cormorant Garamond', 'EB Garamond', serif;
-  --font-sans:           'Inter', system-ui, sans-serif;
-  --font-mono:           'JetBrains Mono', monospace;
+  /* — spectrum (fills, washes, shader) — */
+  --color-prism-red:    #DB5C5C;
+  --color-prism-amber:  #E0954B;
+  --color-prism-yellow: #D9C26E;
+  --color-prism-jade:   #6FAE8E;
+  --color-prism-azure:  #5B96C8;
+  --color-prism-violet: #9C7BC8;
+
+  /* — spectrum TEXT variants (≥ 4.7:1 on bg/soft/stage) — */
+  --color-hue-red-text:      #9E4242;
+  --color-hue-amber-text:    #80552B;
+  --color-hue-yellow-text:   #6A5F36;
+  --color-hue-jade-text:     #416754;
+  --color-hue-azure-text:    #3C6384;
+  --color-hue-violet-text:   #685185;
+  --color-hue-penumbra-text: #655E55;
+
+  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'EB Garamond', serif;
+  --font-mono:    'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, monospace;
 }
 
-* { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
-*, *::before, *::after { margin: 0; padding: 0; }
-
-html, body {
-  background: #F5F1E8;
-  color: #1F1812;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-weight: 300;
-  cursor: none;
-  overflow-x: hidden;
+/* ── Self-hosted latin subsets ── */
+@font-face {
+  font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 400; font-display: swap;
+  src: url('/fonts/cormorant-garamond-normal-300-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@media (max-width: 1024px) {
-  html, body { cursor: auto; }
+@font-face {
+  font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 400; font-display: swap;
+  src: url('/fonts/cormorant-garamond-italic-300-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400 500; font-display: swap;
+  src: url('/fonts/jetbrains-mono-normal-400-500.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Metric-matched fallbacks (measured) so the swap does not move text. */
+@font-face { font-family: 'Cormorant Garamond Fallback'; font-style: normal; src: local('Times New Roman'); size-adjust: 96.1%; ascent-override: 95.7%; descent-override: 30.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Cormorant Garamond Fallback'; font-style: italic; src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'); size-adjust: 86.3%; ascent-override: 106.6%; descent-override: 33.6%; line-gap-override: 0%; }
+@font-face { font-family: 'JetBrains Mono Fallback'; src: local('Courier New'); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
+
+@layer base {
+  html, body { overflow-x: clip; }
+  body {
+    background: var(--color-bg) url('/img/paper-grain.webp');
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+  ::selection { background-color: rgba(190, 155, 96, 0.32); color: var(--color-ink); }
 }
 
-a { color: inherit; text-decoration: none; }
-button { background: none; border: none; color: inherit; font: inherit; cursor: none; }
+/* The native cursor is hidden only while the custom one is running. */
+html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 
-.font-display { font-family: 'Cormorant Garamond', 'EB Garamond', serif; }
-.font-mono    { font-family: 'JetBrains Mono', monospace; }
-
-/* ── Branded scrollbar ── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: #F5F1E8; }
-::-webkit-scrollbar-thumb { background: rgba(190, 155, 96, 0.30); }
-::-webkit-scrollbar-thumb:hover { background: rgba(190, 155, 96, 0.65); }
+::-webkit-scrollbar-thumb { background: rgba(190, 155, 96, 0.45); }
 
-::selection { background-color: rgba(190, 155, 96, 0.32); color: #1F1812; }
-
-/* ── Paper grain — warm not blue ── */
-.grain::after {
-  content: '';
-  position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.55;
-  mix-blend-mode: multiply;
-}
-
-/* ── Soft museum vignette ── */
-.vignette::before {
-  content: '';
-  position: fixed; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(139, 111, 62, 0.18) 100%);
-  pointer-events: none;
-  z-index: 40;
-}
-
-.glass {
-  background: rgba(31, 24, 18, 0.025);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(31, 24, 18, 0.08);
-}
-
+.paper { background-image: url('/img/paper-grain.webp'); }
 .hairline { background: linear-gradient(90deg, transparent, rgba(31, 24, 18, 0.20), transparent); height: 1px; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 12px 16px; background: var(--color-ink); color: var(--color-bg); font: 500 12px var(--font-mono); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
 
-/* ── Gold gradient for emphasis text ── */
-.text-gold-gradient {
-  background: linear-gradient(120deg, #D4B97D 0%, #BE9B60 50%, #8B6F3E 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Prismatic shimmer — the rainbow text effect ── */
+/* ── Prismatic shimmer (large display text only; stops lifted to ≥ 3:1) ── */
 .text-prismatic {
-  background: linear-gradient(120deg,
-    #DB5C5C 0%,
-    #E0954B 18%,
-    #D9C26E 35%,
-    #6FAE8E 55%,
-    #5B96C8 75%,
-    #9C7BC8 100%
-  );
+  background-image: linear-gradient(120deg, #DB5C5C 0%, #BC7D3F 18%, #9A8A4E 35%, #5F967A 55%, #5790C0 75%, #9C7BC8 100%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
   animation: shimmer 9s ease-in-out infinite;
 }
-@keyframes shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50%      { background-position: 100% 50%; }
-}
+@keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
 .draw-underline {
   background-image: linear-gradient(currentColor, currentColor);
@@ -124,53 +107,69 @@ button { background: none; border: none; color: inherit; font: inherit; cursor: 
   background-repeat: no-repeat;
   transition: background-size 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.draw-underline:hover { background-size: 100% 1px; }
+.draw-underline:hover, .draw-underline:focus-visible { background-size: 100% 1px; }
 
-/* ── Marquee ── */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-.marquee { animation: marquee 42s linear infinite; }
+/* ── Hero entrance (pure CSS: runs without JavaScript, never hides the H1 from the first paint) ── */
+.rise { animation: rise 1s ease-out var(--rd, 0s) both; }
+.fade { animation: fade 1.6s ease-out var(--rd, 0s) both; }
+@keyframes rise { from { opacity: 0.01; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0.01; } to { opacity: 1; } }
+.cue-line { animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
+@keyframes cue { 0%, 100% { transform: scaleY(0.4); opacity: 0.3; } 50% { transform: scaleY(1); opacity: 0.9; } }
 
-/* ── Slow drift ── */
-@keyframes drift {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50%      { transform: translateY(-6px) translateX(2px); }
-}
-.drift-slow { animation: drift 9s ease-in-out infinite; }
+/* ── Scroll reveals: hidden only when JavaScript is running ── */
+.js [data-reveal] { opacity: 0; transform: translateY(var(--ry, 20px)); transition: opacity var(--dur, 0.9s) ease-out var(--rd, 0s), transform var(--dur, 0.9s) ease-out var(--rd, 0s); }
+.js [data-reveal][data-in] { opacity: 1; transform: none; }
 
-/* ── Shadow reveal — inverted torch (light page → cursor casts shadow exposing dark velvet) ── */
-.shadow-stage {
-  position: relative;
-  background: #F5F1E8;
-}
-.shadow-stage::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: #F5F1E8;
-  pointer-events: none;
-  z-index: 5;
-  -webkit-mask: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
-  mask: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
-  transition: -webkit-mask 0.18s ease-out, mask 0.18s ease-out;
-}
-.shadow-stage[data-active="false"]::after {
-  -webkit-mask: linear-gradient(black, black);
-          mask: linear-gradient(black, black);
+/* ── Marquee: the phrase exists once in the DOM, CSS repeats it ── */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { width: max-content; animation: marquee 42s linear infinite; }
+.marquee::after { content: attr(data-text); }
+[data-offscreen], [data-offscreen] .text-prismatic, [data-offscreen] .marquee, [data-offscreen] .cue-line { animation-play-state: paused !important; }
+
+/* ── Phenomena: stacked by default, pinned horizontal sequence when .is-pinned ── */
+.scene-panel { min-height: 70svh; }
+.scene-dots { display: none; }
+.is-pinned { height: 100vh; overflow: hidden; }
+.is-pinned .scene-track { flex-direction: row; width: 600vw; height: 100%; }
+.is-pinned .scene-panel { width: 100vw; height: 100%; min-height: 0; padding-bottom: 6rem; }
+.is-pinned .scene-dots { display: flex; }
+.scene-arrow { display: inline-block; }
+.is-pinned .scene-arrow { transform: rotate(-90deg); }
+
+/* ── Mobile menu ── */
+.sheet { animation: sheet-in 0.25s ease-out both; }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.burger span { display: block; width: 20px; height: 1px; background: var(--color-ink); transition: transform 0.25s; }
+.burger[aria-expanded='true'] span:first-child { transform: translateY(3.5px) rotate(45deg); }
+.burger[aria-expanded='true'] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+
+/* ── Shadow reveal: only where there is a mouse and motion is welcome ── */
+.shadow-cover, .shadow-hint { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .js .shadow-cover { display: block; }
+  .js .shadow-hint { display: flex; }
+  .shadow-cover {
+    background: var(--color-bg) url('/img/paper-grain.webp');
+    -webkit-mask: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
+    mask: radial-gradient(circle 200px at var(--mx, 50%) var(--my, 50%), transparent 0%, transparent 60%, black 100%);
+  }
+  .shadow-stage[data-active='false'] .shadow-cover { -webkit-mask: none; mask: none; }
 }
 
-/* ── Chromatic divider (single thin rainbow line) ── */
 .chromatic-line {
   height: 1px;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    rgba(219, 92, 92, 0.5) 18%,
-    rgba(224, 149, 75, 0.5) 32%,
-    rgba(217, 194, 110, 0.5) 46%,
-    rgba(111, 174, 142, 0.5) 60%,
-    rgba(91, 150, 200, 0.5) 74%,
-    rgba(156, 123, 200, 0.5) 88%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, rgba(219, 92, 92, 0.5) 18%, rgba(224, 149, 75, 0.5) 32%, rgba(217, 194, 110, 0.5) 46%, rgba(111, 174, 142, 0.5) 60%, rgba(91, 150, 200, 0.5) 74%, rgba(156, 123, 200, 0.5) 88%, transparent 100%);
+}
+
+.tagline-pad { padding: 16px 48px; background: radial-gradient(closest-side, rgba(245, 241, 232, 0.8) 40%, rgba(245, 241, 232, 0)); }
+.tagline { text-shadow: 0 0 24px rgba(245, 241, 232, 0.95), 0 0 10px rgba(245, 241, 232, 0.95), 0 0 4px rgba(245, 241, 232, 0.9); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  html.lenis { scroll-behavior: auto; }
 }

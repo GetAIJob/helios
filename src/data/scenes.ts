@@ -7,6 +7,8 @@ export interface Phenomenon {
   duration: string
   palette: string
   hue: string
+  /** AA text variant of the hue */
+  hueText: string
 }
 
 /**
@@ -26,6 +28,7 @@ export const scenes: Phenomenon[] = [
     duration: '00:42',
     palette: 'Bone, water, slate',
     hue: '#5B96C8',
+    hueText: 'var(--color-hue-azure-text)',
   },
   {
     id: 'dispersion',
@@ -36,6 +39,7 @@ export const scenes: Phenomenon[] = [
     duration: '01:18',
     palette: 'Spectrum — full',
     hue: '#E0954B',
+    hueText: 'var(--color-hue-amber-text)',
   },
   {
     id: 'iridescence',
@@ -46,6 +50,7 @@ export const scenes: Phenomenon[] = [
     duration: '02:04',
     palette: 'Petrol, copper, mauve',
     hue: '#9C7BC8',
+    hueText: 'var(--color-hue-violet-text)',
   },
   {
     id: 'penumbra',
@@ -56,6 +61,7 @@ export const scenes: Phenomenon[] = [
     duration: '00:55',
     palette: 'Cream, ash, warm grey',
     hue: '#A09587',
+    hueText: 'var(--color-hue-penumbra-text)',
   },
   {
     id: 'eclipse',
@@ -66,5 +72,6 @@ export const scenes: Phenomenon[] = [
     duration: '01:32',
     palette: 'Indigo, gold-corona, hush',
     hue: '#BE9B60',
+    hueText: 'var(--color-gold-text)',
   },
 ]
